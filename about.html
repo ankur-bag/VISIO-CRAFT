@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Our Company</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    .about-hero {
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                  url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+    }
+
+    .about-hero-title {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      background: var(--accent-2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .about-section {
+      padding: 6rem 2rem;
+      background: var(--bg-gradient);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--accent-1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .mission-section {
+      padding: 4rem 2rem;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .mission-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .mission-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      background: var(--accent-3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .team-section {
+      padding: 6rem 2rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid var(--card-border);
+      transition: all 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 1.5rem;
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+
+    .team-name {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .team-role {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-hero-title {
+        font-size: 2rem;
+      }
+      
+      .about-content h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="updates.html">Updates</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="about-hero">
+    <div class="container">
+      <h1 class="about-hero-title" data-aos="fade-up">About Our Company</h1>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content" data-aos="fade-right">
+          <h2>Our Story</h2>
+          <p>We started this company in 2020 with a simple vision: to provide the best services possible to our customers. Since then, we've grown into a dynamic team of professionals dedicated to delivering exceptional results.</p>
+          <p>Our team consists of highly qualified professionals who are passionate about what they do. We believe in innovation, quality, and customer satisfaction above all else. Every project we undertake is approached with dedication and attention to detail.</p>
+        </div>
+        <div class="about-image" data-aos="fade-left">
+          <img src="/assets/logo.png" alt="Our Team" style="width: 100%; border-radius: 16px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission-section">
+    <div class="mission-container" data-aos="fade-up">
+      <h2 class="mission-title">Our Mission</h2>
+      <p>To deliver exceptional results while maintaining the highest standards of professionalism and integrity.</p>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Our Team</h2>
+      <p class="section-subtitle" data-aos="fade-up">Our diverse team brings together expertise from various fields to create innovative solutions for our clients.</p>
+      <div class="team-grid">
+        <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+          <img src="/assets/team 1.jpg" alt="Team Member">
+          <h3 class="team-name">John Doe</h3>
+          <p class="team-role">Lead Developer</p>
+        </div>
+        <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="/assets/team3.jpg" alt="Team Member">
+          <h3 class="team-name">Jane Smith</h3>
+          <p class="team-role">UI/UX Designer</p>
+        </div>
+        <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+          <img src="/assets/team 2.png" alt="Team Member">
+          <h3 class="team-name">Mike Johnson</h3>
+          <p class="team-role">Project Manager</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.style.background = 'rgba(10, 15, 30, 0.95)';
+        navbar.style.padding = '0.8rem 0';
+      } else {
+        navbar.style.background = 'rgba(10, 15, 30, 0.8)';
+        navbar.style.padding = '1rem 0';
+      }
+    });
+  </script>
+</body>
+</html>
