@@ -9,14 +9,16 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #0a0f1e, #1a1a2f);
+      --bg-gradient: linear-gradient(135deg, #0a0f1e 0%, #1a1a2f 40%, #ff6b6b 100%);
       --accent-1: linear-gradient(135deg, #ff6b6b, #ff8e53);
       --accent-2: linear-gradient(135deg, #4facfe, #00f2fe);
       --accent-3: linear-gradient(135deg, #a18cd1, #fbc2eb);
+      --accent-4: linear-gradient(135deg, #f7971e, #ffd200);
+      --accent-5: linear-gradient(135deg, #43e97b, #38f9d7);
       --text-primary: #ffffff;
       --text-secondary: rgba(255, 255, 255, 0.7);
-      --card-bg: rgba(255, 255, 255, 0.05);
-      --card-border: rgba(255, 255, 255, 0.1);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.15);
     }
     
     * {
@@ -30,6 +32,49 @@
       color: var(--text-primary);
       font-family: 'Poppins', sans-serif;
       line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated blobs for background */
+    .blobs-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: blobMove 18s infinite alternate ease-in-out;
+    }
+    .blob1 { width: 400px; height: 400px; background: #ff6b6b; left: 5vw; top: 10vh; animation-delay: 0s; }
+    .blob2 { width: 350px; height: 350px; background: #4facfe; right: 10vw; top: 20vh; animation-delay: 3s; }
+    .blob3 { width: 300px; height: 300px; background: #fbc2eb; left: 40vw; bottom: 5vh; animation-delay: 6s; }
+    .blob4 { width: 250px; height: 250px; background: #ffd200; right: 20vw; bottom: 10vh; animation-delay: 9s; }
+    @keyframes blobMove {
+      0% { transform: scale(1) translateY(0) translateX(0); }
+      100% { transform: scale(1.2) translateY(40px) translateX(40px); }
+    }
+
+    /* Colorful pointer */
+    .pointer {
+      position: fixed;
+      top: 0; left: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ff6b6b, #ffd200, #43e97b, #38f9d7, #4facfe, #a18cd1, #ff6b6b);
+      box-shadow: 0 0 32px 8px #fff7, 0 0 0 2px #fff3;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: lighten;
+      transition: background 0.3s;
+      opacity: 0.85;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.08s cubic-bezier(.16,.84,.36,1), background 0.3s;
     }
 
     .navbar {
@@ -173,7 +218,14 @@
     }
   </style>
 </head>
-<body>
+  <body>
+    <div class="blobs-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+      <div class="blob blob4"></div>
+    </div>
+    <div class="pointer" id="pointer"></div>
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="logo-container">
@@ -240,6 +292,25 @@
         navbar.style.background = 'rgba(10, 15, 30, 0.8)';
         navbar.style.padding = '1rem 0';
       }
+    });
+
+    // Colorful pointer follows cursor
+    const pointer = document.getElementById('pointer');
+    document.addEventListener('mousemove', e => {
+      pointer.style.left = e.clientX + 'px';
+      pointer.style.top = e.clientY + 'px';
+      pointer.style.transform = 'translate(-50%, -50%) scale(1.1)';
+      clearTimeout(pointer._timeout);
+      pointer._timeout = setTimeout(() => {
+        pointer.style.transform = 'translate(-50%, -50%) scale(1)';
+      }, 60);
+    });
+    document.addEventListener('mousedown', () => {
+      pointer.style.transform = 'translate(-50%, -50%) scale(0.8)';
+    });
+    document.addEventListener('mouseup', () => {
+      pointer.style.transform = 'translate(-50%, -50%) scale(1.1)';
+      setTimeout(() => pointer.style.transform = 'translate(-50%, -50%) scale(1)', 80);
     });
   </script>
 </body>
